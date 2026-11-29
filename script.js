@@ -4,6 +4,52 @@ const CONFIG = {
   CHECKOUT_ANNUAL_URL: "https://pay.kiwify.com.br/xlNLeB4",
 };
 
+const TRACKING_KEYS = ["src", "sck", "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+const TRACKING_STORAGE_KEY = "ze_attribution_v1";
+
+function coletarParametrosOrigem(){
+  const limpo = {};
+  const validar = v => {
+    if (typeof v !== "string") return "";
+    const s = v.trim().slice(0, 120);
+    return /^[A-Za-z0-9._-]+$/.test(s) ? s : "";
+  };
+  try {
+    const qs = new URLSearchParams(window.location.search || "");
+    TRACKING_KEYS.forEach(k => {
+      const val = validar(qs.get(k));
+      if (val) limpo[k] = val;
+    });
+    if (Object.keys(limpo).length > 0){
+      try { window.sessionStorage.setItem(TRACKING_STORAGE_KEY, JSON.stringify(limpo)); } catch (_){}
+      return limpo;
+    }
+    try {
+      const salvo = JSON.parse(window.sessionStorage.getItem(TRACKING_STORAGE_KEY) || "{}");
+      if (salvo && typeof salvo === "object"){
+        TRACKING_KEYS.forEach(k => {
+          const val = validar(salvo[k]);
+          if (val) limpo[k] = val;
+        });
+      }
+    } catch (_){}
+  } catch (_){}
+  return limpo;
+}
+
+function montarUrlCheckout(baseUrl, params){
+  if (!params || Object.keys(params).length === 0) return baseUrl;
+  try {
+    const u = new URL(baseUrl);
+    Object.keys(params).forEach(k => {
+      if (!u.searchParams.has(k)) u.searchParams.set(k, params[k]);
+    });
+    return u.toString();
+  } catch (_){
+    return baseUrl;
+  }
+}
+
 function aplicarEstado(){
   const status = document.getElementById("status");
   const mainCtas = document.querySelectorAll(".btn.cta-main");
@@ -19,13 +65,14 @@ function aplicarEstado(){
     if (!b.closest(".dock")) label(b, '<span>Quero ser assinante fundador<span class="px"> — R$ 9,90/mês</span></span>');
     else label(b, "Assinar");
   });
+  const trackingParams = coletarParametrosOrigem();
   if (btnMensal){
-    btnMensal.href = CONFIG.CHECKOUT_URL;
+    btnMensal.href = montarUrlCheckout(CONFIG.CHECKOUT_URL, trackingParams);
     btnMensal.rel = "noopener";
     label(btnMensal, "Assinar Mensal — R$ 9,90/mês");
   }
   if (btnAnual){
-    btnAnual.href = CONFIG.CHECKOUT_ANNUAL_URL;
+    btnAnual.href = montarUrlCheckout(CONFIG.CHECKOUT_ANNUAL_URL, trackingParams);
     btnAnual.rel = "noopener";
     label(btnAnual, "Assinar Anual — R$ 99/ano");
   }
