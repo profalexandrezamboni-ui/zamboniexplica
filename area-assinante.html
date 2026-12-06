@@ -615,7 +615,8 @@
 
     <!-- Navegação Conversacional (Nome único: Linha Direta) -->
     <nav class="tabs" aria-label="Conversas da Semana">
-      <button class="tab-btn active" id="tab-ed1" onclick="showPane('ed1', this)">Acervo #001 · Caso do Hotel</button>
+      <button class="tab-btn active" id="tab-ed4" onclick="showPane('ed4', this)">Edição #004 · Escala 6x1 (Nova)</button>
+      <button class="tab-btn" id="tab-ed1" onclick="showPane('ed1', this)">Acervo #001 · Caso do Hotel</button>
       <button class="tab-btn" id="tab-ed2" onclick="showPane('ed2', this)">Acervo #002 · Passaportes</button>
       <button class="tab-btn" id="tab-ed3" onclick="showPane('ed3', this)">Acervo #003 · Golpes do Pix</button>
       <button class="tab-btn" id="tab-linhadireta" onclick="showPane('linhadireta', this)">📩 Linha Direta</button>
@@ -626,9 +627,168 @@
     </nav>
 
     <!-- =================================================================== -->
+    <!-- ABA PRINCIPAL: EDIÇÃO #004 (ESCALA 6x1 E REGRA DAS 8h24 NO STF)     -->
+    <!-- =================================================================== -->
+    <section id="pane-ed4" class="pane active">
+      <article class="card">
+        <span class="eyebrow">Edição #004 · Domingo, 06/12/2026 · Conversa de Domingo</span>
+        <h2 class="article-title">Fim da escala 6x1 em 10 dias: o que já muda no dia 16 e por que o STF liberou a jornada de "8h24"?</h2>
+        <p class="byline">Escrito e narrado por <strong>Alexandre Zamboni</strong> · Leitura de 6 minutos · Corte da apuração: 03/12/2026 (conferido em 05/12/2026)</p>
+
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <img src="assets/perfil-800.jpg" alt="Prof. Alexandre Zamboni">
+            <div>
+              <strong>Prefere ouvir? Eu narrei esta edição para você</strong>
+              <span>Toque no play abaixo (você pode escolher o ritmo normal 1x ou mais dinâmico em 1.25x)</span>
+            </div>
+          </div>
+          <div class="audio-controls">
+            <audio id="audio-ed4" controls preload="metadata" onplay="ensureRate(this)" style="height:36px; max-width:220px;">
+              <source src="audio/edicao-004.mp3" type="audio/mpeg">
+            </audio>
+            <div class="speed-group">
+              <button type="button" class="speed-btn active" onclick="setAudioRate('audio-ed4', 1.0, this)">1x</button>
+              <button type="button" class="speed-btn" onclick="setAudioRate('audio-ed4', 1.25, this)">1.25x</button>
+              <button type="button" class="speed-btn" onclick="setAudioRate('audio-ed4', 1.5, this)">1.5x</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="editorial-prose">
+          <p>
+            Faltam dez dias no calendário para uma das maiores mudanças trabalhistas das últimas décadas sair do papel e entrar na rotina de milhões de brasileiros: a <strong>quarta-feira, 16 de dezembro de 2026</strong>.
+          </p>
+          <p>
+            Em <strong>16 de outubro de 2026</strong>, o Congresso Nacional promulgou a <strong>Emenda Constitucional nº 141/2026</strong>, conhecida no país inteiro como a emenda do <strong>fim da escala 6x1</strong>. Ela mudou o artigo 7º da Constituição Federal para garantir <strong>dois dias de repouso semanal remunerado</strong> (um deles preferencialmente aos domingos), proibiu qualquer corte de salário e criou uma escada de redução do limite semanal de trabalho: de <strong>16/12/2026 até 15/12/2027</strong> (1º ano de transição), limite máximo de <strong>42 horas semanais</strong>; e, a partir de <strong>16/12/2027</strong> (regra definitiva), limite máximo de <strong>40 horas semanais</strong>.
+          </p>
+          <p>
+            Só que, assim que contadores, sindicatos e donos de empresa pegaram a calculadora para montar a escala de dezembro, apareceu um <strong>curto-circuito matemático dentro do próprio texto da Emenda</strong>: a semana tem 7 dias; com 2 dias obrigatórios de folga, sobram 5 dias de trabalho; como a Constituição manteve o limite normal de 8 horas por dia (5 × 8 = 40 horas), faltavam <strong>2 horas na semana</strong> — exatamente <strong>24 minutos por dia (8 horas e 24 minutos)</strong>. O artigo 7º da Emenda exigia convenção ou acordo coletivo com o sindicato para passar das 8 horas diárias durante a transição, mas o prazo entre outubro e dezembro era de apenas 60 dias.
+          </p>
+          <p>
+            O impasse foi parar no <strong>Supremo Tribunal Federal (STF)</strong>. Em 12 de novembro, o ministro <strong>Flávio Dino</strong> deu liminar mantendo a estreia em <strong>16 de dezembro</strong>, mas liberando as <strong>"8h24 sem hora extra"</strong> onde não houver acordo coletivo a tempo. Em 02/12/2026, após decreto e portaria do governo regulamentando a transição, já são <strong>quatro ações reunidas no Plenário do STF</strong>. Nas redes, a conversa logo virou briga de torcida — vamos passar esse caso a limpo pelo que está escrito na Constituição e nas decisões do STF.
+          </p>
+
+          <h3>1. Qual é a verdadeira dúvida jurídica aqui? (Saindo dos boatos de WhatsApp)</h3>
+          <p>
+            Quando tiramos o barulho político da frente, o problema que chegou ao Supremo não era se a escala 5x2 é boa ou ruim para a economia — essa escolha política já foi feita pelo Congresso ao aprovar a Emenda Constitucional. A pergunta jurídica real tem duas partes bem concretas:
+          </p>
+          <ul>
+            <li><strong>1) Impasse da transição sem acordo sindical:</strong> quando a própria Constituição cria um ano de transição de 42 horas semanais com dois dias de folga (16/12/2026 a 15/12/2027), mas exige acordo coletivo para passar de 8 horas por dia, o que acontece em 16 de dezembro com as empresas e categorias que não conseguiram assinar convenção coletiva a tempo?</li>
+            <li><strong>2) Alcance igual ou contratos diferentes?</strong> A mudança atinge exatamente do mesmo jeito todo trabalhador brasileiro já no dia 16 de dezembro, ou a própria Emenda criou regras específicas conforme o tipo de contrato?</li>
+          </ul>
+
+          <h3>2. O que já está confirmado de verdade? (A linha do tempo com fonte oficial)</h3>
+          <p>Veja apenas o que está documentado em fontes públicas oficiais:</p>
+          <ul>
+            <li><strong>16/10/2026 — Promulgação da Emenda Constitucional nº 141/2026:</strong> altera o art. 7º, XIII, XV e §§ 2º e 3º da CF. Fixa 2 dias de repouso semanal remunerado, teto de <strong>42h semanais</strong> em 16/12/2026 e <strong>40h semanais</strong> em 16/12/2027, vedando qualquer redução salarial nominal ou proporcional, inclusive sobre pisos salariais (art. 2º). <em>(Fonte: <a href="https://www2.camara.leg.br/legin/fed/emecon/2026/emendaconstitucional-141-16-outubro-2026-800062-publicacaooriginal-181622-pl.html" target="_blank" rel="noopener">Portal da Câmara dos Deputados</a>)</em>.</li>
+            <li><strong>10/11 e 12/11/2026 — Liminar do Min. Flávio Dino nas ADIs 8041 e 8042:</strong> após audiência de conciliação em 10/11 com CNC e CNI, Dino manteve o início da transição em <strong>16/12/2026</strong>, mas autorizou que, sem acordo coletivo até 15/12/2026, as empresas distribuam as <strong>42h em 5 dias de até 8 horas e 24 minutos sem pagar hora extra pelos 24 minutos</strong>, até 15/12/2027. Também deu 90 dias para renegociar contrapartidas sindicais antigas e 180 dias ao Congresso para regulamentar MEI, micro e pequenas empresas. <em>(Fontes: <a href="https://noticias.stf.jus.br/postsnoticias/stf-mantem-regra-de-transicao-para-implementacao-da-jornada-5x2/" target="_blank" rel="noopener">Notícias STF</a> e <a href="https://agenciabrasil.ebc.com.br/justica/noticia/2026-11/dino-mantem-prazo-inicial-da-5x2-mas-flexibiliza-regra-de-transicao" target="_blank" rel="noopener">Agência Brasil</a>)</em>.</li>
+            <li><strong>14/11/2026 — Pedido de destaque no STF:</strong> quando o referendo da liminar no Plenário Virtual já somava quatro votos favoráveis, o ministro Luiz Fux pediu destaque, levando o julgamento para o Plenário presencial — ato que reinicia a votação, mas <strong>não suspende a liminar em vigor</strong>. <em>(Fonte: <a href="https://noticias.stf.jus.br/postsnoticias/stf-requisita-informacoes-do-governo-federal-sobre-regulamentacao-da-escala-5x2/" target="_blank" rel="noopener">Notícias STF</a>)</em>.</li>
+            <li><strong>19 e 20/11/2026 — Decreto Federal, Portaria do MTE e prazo do eSocial:</strong> em 19/11, o Executivo editou o Decreto nº 13.173/2026 (divisores 210 e 200 e escalas especiais) e a Portaria MTE nº 2.041/2026; em 20/11, o portal do eSocial orientou o envio cadastral das alterações de jornada até <strong>15 de janeiro de 2027</strong>. <em>(Fontes: <a href="https://www.gov.br/casacivil/pt-br/assuntos/noticias/2026/novembro/decreto-regulamenta-novas-regras-sobre-jornada-de-trabalho-e-descanso-semanal-remunerado" target="_blank" rel="noopener">Casa Civil / Gov.br</a> e <a href="https://www.gov.br/esocial/pt-br/noticias/fim-da-escala-6x1-empregadores-devem-informar-as-mudancas-nas-jornadas-de-trabalho-no-esocial-ate-15-de-janeiro" target="_blank" rel="noopener">Portal Oficial do eSocial</a>)</em>.</li>
+            <li><strong>02/12/2026 — Quatro ADIs reunidas para julgamento conjunto no Plenário:</strong> diante da ADI 8051 (CNI contra o decreto e portaria) e ADI 8052 (CACB contra dispositivos da Emenda), Dino deu 5 dias para Presidência, MTE e Congresso prestarem informações e determinou julgamento conjunto de mérito das quatro ações (ADIs 8041, 8042, 8051 e 8052). Conferência de sábado 05/12 confirmou que nenhuma nova decisão suspendeu esse calendário. <em>(Fonte: <a href="https://noticias.stf.jus.br/postsnoticias/stf-requisita-informacoes-do-governo-federal-sobre-regulamentacao-da-escala-5x2/" target="_blank" rel="noopener">Notícias STF — 02/12/2026</a>)</em>.</li>
+          </ul>
+
+          <h3>3. Separando o joio do trigo: Fato, Relato, Inferência e as 4 Pegadinhas</h3>
+          <ul>
+            <li><strong>O que é FATO jurídico vigente hoje:</strong> a data de <strong>16 de dezembro de 2026</strong> está de pé, com teto de <strong>42 horas semanais</strong>, <strong>2 dias de repouso semanal remunerado</strong>, proibição de reduzir salário e, sem convenção coletiva nova até 15/12, autorização cautelar para <strong>5 dias de até 8h24 sem hora extra</strong>.</li>
+            <li><strong>O que é RELATO das partes:</strong> confederações patronais (CNI e CNC) relataram insuficiência dos 60 dias para acordos; o Ministério do Trabalho relatou negociações sindicais em curso.</li>
+            <li><strong>O que é PALPITE errado (inferência falsa):</strong> concluir que o pedido de destaque ou o prazo de 5 dias no STF suspenderam o dia 16. Enquanto o Plenário não julgar o mérito, a Emenda e a liminar continuam valendo.</li>
+            <li><strong>O que é OPINIÃO econômica:</strong> previsões otimistas ou alarmistas sobre produtividade ou custos não mudam a regra jurídica em vigor.</li>
+          </ul>
+
+          <div class="keep-box" style="margin:20px 0 26px; background:#fff8f0; border-color:var(--warn);">
+            <span class="keep-tag" style="color:var(--warn);">⚠️ Quatro "pegadinhas" de grupo de família desmontadas pela lei</span>
+            <p style="margin-bottom:8px;"><strong>1. "Já faço 40h, então caio para 36h!"</strong> Não cai: o <strong>art. 4º da EC 141</strong> mantém a carga de quem já faz 40h ou menos, garantindo os 2 dias de repouso remunerado.</p>
+            <p style="margin-bottom:8px;"><strong>2. "Se vai trabalhar 2h a menos, pode descontar do salário!"</strong> Proibido: o <strong>art. 2º</strong> proíbe qualquer corte nominal ou proporcional, inclusive nos pisos.</p>
+            <p style="margin-bottom:8px;"><strong>3. "Os 24 minutos são hora extra sem pagamento!"</strong> Conta errada: 5 × 8h24 somam exatas <strong>42 horas</strong> (já são 2h a menos que as 44h anteriores).</p>
+            <p style="margin-bottom:0;"><strong>4. "Prazo de 15/01/2027 no eSocial adia o início!"</strong> Cuidado: 15/01 é só prazo cadastral de sistema para o contador; no ponto, a regra começa em <strong>16/12/2026</strong>.</p>
+          </div>
+
+          <h3>4. Os 3 cenários práticos a partir de 16 de dezembro (Nem todo contrato muda igual!)</h3>
+          <ul>
+            <li><strong>Cenário 1 — Regra geral privada SEM novo acordo coletivo até 15/12/2026:</strong> entra em 16/12 no teto de 42h semanais, 2 folgas remuneradas e salário integral, distribuindo em 5 dias de até 8h24 sem hora extra pelos 24 minutos até 15/12/2027 (quando cai para 40h = 5 × 8h).</li>
+            <li><strong>Cenário 2 — Categorias COM acordo ou convenção coletiva:</strong> vale a escala negociada nos limites constitucionais, podendo prever excepcionalmente compensação (art. 7º, § 2º) que garanta ao menos 1 folga semanal e assegure, na média dentro do mês-calendário, os 2 repousos remunerados. Há prazo de 90 dias para renegociar contrapartidas antigas, sendo proibido ao empregador cortá-las sozinho.</li>
+            <li><strong>Cenário 3 — Três exceções expressas na EC 141/2026 (Arts. 4º, 8º e 9º):</strong> (a) quem já faz até 40h semanais mantém a carga com 2 folgas (art. 4º); (b) terceirizados em contratos com o Poder Público anteriores a 16/10/2026 aplicam após aditivo de reequilíbrio ou até 16/10/2027 (art. 9º); (c) empregados privados com nível superior e salário igual ou acima de 2,5 vezes o teto do INSS ficam fora do controle de duração da jornada (salvo acordo), mantidos os 2 repousos e excluídos empregados públicos (art. 8º).</li>
+          </ul>
+
+          <h3>5. Qual é a peça que ainda falta no quebra-cabeça?</h3>
+          <p>
+            Ainda falta o <strong>julgamento presencial conjunto das quatro ações (ADIs 8041, 8042, 8051 e 8052) pelo Plenário do STF</strong> (que revisará a confirmação definitiva das 8h24 e a validade do Decreto nº 13.173/2026 e da Portaria MTE nº 2.041/2026), além da lei complementar para micro e pequenas empresas prevista no art. 5º (prazo de 180 dias dado ao Congresso). Se o Plenário alterar qualquer ponto, publicaremos Nota de Atualização imediata.
+          </p>
+
+          <h3>6. O veredito da Lei brasileira hoje (Traduzido sem juridiquês)</h3>
+          <div class="keep-box" style="margin:14px 0 24px;">
+            <span class="keep-tag">Mapa direto para 16/12/2026</span>
+            <p style="margin-bottom:8px;"><strong>1. Terceirizado em contrato público anterior a 16/10/2026 (Art. 9º):</strong> aplica após aditivo de reequilíbrio (ou até 16/10/2027), sem cortar salário.</p>
+            <p style="margin-bottom:8px;"><strong>2. Empregado privado com diploma superior e salário &ge; 2,5x teto do INSS (Art. 8º):</strong> fora do controle de jornada (salvo acordo), mantidos os 2 repousos.</p>
+            <p style="margin-bottom:8px;"><strong>3. Quem já faz 40h/semana ou menos (Art. 4º):</strong> mantém a carga atual (não cai para 36h) e garante 2 folgas remuneradas.</p>
+            <p style="margin-bottom:8px;"><strong>4. Demais trabalhadores (até 44h / escala 6x1) COM acordo coletivo:</strong> seguem a escala negociada no limite de 42h e 2 folgas, sem corte salarial.</p>
+            <p style="margin-bottom:0;"><strong>5. Demais trabalhadores SEM acordo coletivo até 15/12 (Liminar STF):</strong> teto de 42h em 5 dias de até 8h24min sem hora extra pelos 24 minutos e sem corte salarial até 15/12/2027 (caindo para 40h = 5 × 8h em 16/12/2027).</p>
+          </div>
+        </div>
+
+        <div class="keep-box">
+          <span class="keep-tag">Para guardar no bolso · Como Funciona</span>
+          <h4>Liminar Monocrática vs. "Pedido de Destaque" no STF</h4>
+          <p><strong>Liminar (medida cautelar):</strong> é uma decisão provisória urgente tomada pelo ministro relator para dar segurança antes de uma data crítica (como 16/12). Ela produz efeitos na hora enquanto não for revogada.<br><strong>Pedido de destaque:</strong> quando os ministros votam no Plenário Virtual, qualquer ministro pode pedir destaque para levar o debate ao vivo ao Plenário Presencial. Ele <strong>não anula nem suspende</strong> a liminar vigente.</p>
+        </div>
+
+        <div class="quiz-box">
+          <span class="quiz-tag">Teste rápido · Veja se ficou claro na prática!</span>
+          <h4>Se uma loja do comércio ainda não tiver convenção coletiva nova assinada no dia 16 de dezembro de 2026, ela pode colocar o vendedor para trabalhar 8 horas e 24 minutos de segunda a sexta (com sábado e domingo de folga remunerada) sem pagar hora extra pelos 24 minutos e sem reduzir o salário dele?</h4>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-btn" onclick="answerQuiz('q4', true, this)">A) Sim: 5 × 8h24 fecham exatas 42h da transição (art. 6º da EC 141) e a liminar vigente do STF (ADIs 8041 e 8042) autoriza sem hora extra até 15/12/2027.</button>
+            <button type="button" class="quiz-btn" onclick="answerQuiz('q4', false, this)">B) Não: qualquer minuto acima de 8 horas por dia gera hora extra obrigatória ou o pedido de destaque suspendeu a mudança para janeiro.</button>
+          </div>
+          <div id="quiz-ans-q4" class="quiz-ans">
+            <strong>Meu comentário:</strong> Exatamente. O pedido de destaque não suspendeu a liminar do Min. Flávio Dino nem a entrada em vigor em 16/12. Sem acordo coletivo até 15/12, a jornada de 5 × 8h24 completa exatamente o limite constitucional transitório de 42 horas semanais, sem corte de salário e sem adicional pelos 24 minutos até 15/12/2027.
+          </div>
+        </div>
+
+        <div class="lunch-box">
+          <strong class="lunch-kicker">Na mesa do almoço (Seu resumo pronto em 3 frases)</strong>
+          <p id="lunch-text-4">"A escala nova começa mesmo agora em 16 de dezembro, baixando o limite de 44 para 42 horas semanais com dois dias de folga remunerada e proibição total de reduzir salário, antes de chegar às 40 horas em dezembro de 2027. Como cinco dias de oito horas somam só 40 horas, a liminar do STF permitiu que, onde não houver acordo coletivo fechado a tempo, a empresa distribua essas 42 horas em cinco dias de até 8 horas e 24 minutos sem pagar hora extra por esses 24 minutos durante o ano de transição. O Plenário do Supremo ainda vai julgar em definitivo quatro ações sobre os detalhes da regulamentação, mas o pedido de destaque não suspendeu o prazo do dia 16."</p>
+          <div class="share-actions">
+            <button type="button" class="btn-wa" onclick="shareWhatsApp('ed4')">📲 Mandar no WhatsApp da Família (1 toque)</button>
+            <button type="button" class="btn-copy" onclick="copyLunch('lunch-text-4', this)">📋 Copiar as 3 frases</button>
+          </div>
+
+          <div class="family-card-wrap">
+            <span class="eyebrow" style="margin-bottom:4px;">Card para mandar no grupo da família</span>
+            <div class="family-card">
+              <div class="fc-top">Zamboni Explica · O Caso da Semana (#004)</div>
+              <h4>Fim da escala 6x1 em 16/12: o que é lei e o que é boato?</h4>
+              <div class="fc-bar"></div>
+              <ul>
+                <li><strong>A data está mantida:</strong> em 16/12/2026 o teto cai de 44h para <strong>42h semanais</strong> com <strong>2 folgas remuneradas</strong> (e 40h em 16/12/2027), com <strong>corte de salário proibido</strong> (EC 141/2026).</li>
+                <li><strong>Por que "8h24"?</strong> Porque 5 dias × 8h24min = 42 horas. Pela liminar do STF, se o sindicato não fechou acordo até 15/12, esses 24 minutos fecham as 42h da transição <strong>sem gerar hora extra</strong>.</li>
+                <li><strong>Cuidado com 2 boatos:</strong> quem já faz 40h <strong>não</strong> cai para 36h (art. 4º), e o pedido de destaque no STF <strong>não suspendeu</strong> o início em 16 de dezembro.</li>
+              </ul>
+              <div class="fc-foot">
+                <span>Sem torcida. Com fonte.</span>
+                <span>@profalexandrezamboni</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="keep-box" style="margin-top:26px; background:#FAF8F5; border-color:rgba(11,25,44,0.14);">
+          <span class="keep-tag">⚖️ Nota de Orientação Institucional (OAB)</span>
+          <h4>Tem uma dúvida geral sobre a lei ou quer sugerir uma notícia pública?</h4>
+          <p style="font-size:16px; line-height:1.68; color:var(--ink);">
+            O Zamboni Explica analisa casos públicos para explicar o direito. Este conteúdo tem caráter exclusivamente informativo e educativo, sem prestar consultoria trabalhista individual. Para analisar o seu contrato ou situação concreta, procure um(a) advogado(a) de sua confiança inscrito(a) na OAB. Para enviar notícias públicas ou dúvidas conceituais em tese, escreva na nossa <strong>Linha Direta</strong>.
+          </p>
+          <div style="margin-top:14px;">
+            <button type="button" class="btn-copy" onclick="showPane('linhadireta', document.getElementById('tab-linhadireta'))">💬 Enviar caso público na Linha Direta &rsaquo;</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- =================================================================== -->
     <!-- ABA 1: EDIÇÃO #001 (CONVERSACIONAL E FLUIDA NA VOZ DO PROFESSOR)    -->
     <!-- =================================================================== -->
-    <section id="pane-ed1" class="pane active">
+    <section id="pane-ed1" class="pane">
       <article class="card">
         <span class="eyebrow">Edição #001 · Conversa de Domingo</span>
         <h2 class="article-title">A janela do sétimo andar em São Luís: o hotel tem o dever de indenizar?</h2>
@@ -1375,7 +1535,9 @@
 
     function shareWhatsApp(edCode) {
       var text = "";
-      if (edCode === 'ed1') {
+      if (edCode === 'ed4') {
+        text = "⚖️ *Resumo de Domingo (Zamboni Explica #004)* — *Fim da escala 6x1 em 16/12 e regra das 8h24 no STF:*\n\n\"A escala nova começa mesmo agora em 16 de dezembro, baixando o limite de 44 para 42 horas semanais com dois dias de folga remunerada e proibição total de reduzir salário, antes de chegar às 40 horas em dezembro de 2027. Como cinco dias de oito horas somam só 40 horas, a liminar do STF permitiu que, onde não houver acordo coletivo fechado a tempo, a empresa distribua essas 42 horas em cinco dias de até 8 horas e 24 minutos sem pagar hora extra por esses 24 minutos durante o ano de transição. O Plenário do Supremo ainda vai julgar em definitivo quatro ações sobre os detalhes da regulamentação, mas o pedido de destaque não suspendeu o prazo do dia 16.\"\n\n👉 _Explicado pela lei, sem camisa de time, pelo Prof. Alexandre Zamboni:_ https://zamboniexplica.com.br";
+      } else if (edCode === 'ed1') {
         text = "⚖️ *Resumo de Domingo (Zamboni Explica)* — *Caso da Janela do Hotel em São Luís:*\n\n\"Sentar na janela foi arriscado, mas isso não responde se a janela do hotel era segura. Pela lei do consumidor (CDC, art. 14), o hotel responde se a estrutura falhou na segurança esperada; já a imprudência da vítima pode diminuir o valor da indenização (Código Civil, art. 945), sem necessariamente zerar a conta. Quem vai dizer qual dos dois pesou mais é o laudo da perícia, não a torcida.\"\n\n👉 _Explicado pela lei, sem camisa de time, pelo Prof. Alexandre Zamboni:_ https://zamboniexplica.com.br";
       } else if (edCode === 'ed3') {
         text = "⚖️ *Resumo de Domingo (Zamboni Explica)* — *Golpe do Pix e Responsabilidade do Banco (STJ):*\n\n\"Digitar a senha num golpe não encerra a discussão na Justiça: pela Súmula 479 do STJ, se o banco deixou passar transferências ou empréstimos totalmente fora do padrão histórico do cliente sem travar a conta, há falha no dever de segurança da instituição. Quando o golpista ainda usa dados internos das compras do cartão para enganar a vítima, pesa mais ainda a responsabilidade objetiva do banco (art. 14 do CDC). E se acontecer com alguém da família, o primeiro passo imediato é exigir no banco a abertura do MED (Mecanismo Especial de Devolução do Banco Central) e registrar boletim de ocorrência.\"\n\n👉 _Explicado pela lei, sem camisa de time, pelo Prof. Alexandre Zamboni:_ https://zamboniexplica.com.br";
